@@ -1,0 +1,22 @@
+.usage-chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.usage-chart-header {
+  margin-bottom: var(--space-2);
+}
+
+.usage-chart-title {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-base);
+}
+
+.usage-chart-subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}

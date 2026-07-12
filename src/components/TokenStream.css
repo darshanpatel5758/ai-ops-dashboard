@@ -1,0 +1,104 @@
+.token-stream {
+  background: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  color: var(--text-on-ink);
+  box-shadow: var(--shadow-md);
+}
+
+.token-stream-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.token-stream-title {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-base);
+}
+
+.token-stream-subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-on-ink-soft);
+  margin-top: 2px;
+}
+
+.token-stream-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: #7FE0AE;
+  flex-shrink: 0;
+}
+
+.token-stream-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2FD584;
+  animation: token-pulse 1.6s ease-in-out infinite;
+}
+
+.token-stream-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.token-stream-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.token-stream-model {
+  color: var(--text-on-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.token-stream-tokens {
+  color: var(--text-on-ink-soft);
+  text-align: right;
+}
+
+.token-stream-cost {
+  color: #7FE0AE;
+  text-align: right;
+  min-width: 64px;
+}
+
+.token-stream-row-new {
+  animation: token-row-in 0.5s ease-out;
+  background: rgba(59, 111, 224, 0.14);
+}
+
+@keyframes token-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+@keyframes token-row-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-stream-live-dot {
+    animation: none;
+  }
+  .token-stream-row-new {
+    animation: none;
+  }
+}
